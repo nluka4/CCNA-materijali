@@ -1,0 +1,683 @@
+MLS2#
+MLS2#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+Port-channel1          unassigned      YES unset  up                    up 
+Port-channel3          unassigned      YES unset  up                    up 
+FastEthernet0/1        unassigned      YES unset  up                    up 
+FastEthernet0/2        unassigned      YES unset  up                    up 
+FastEthernet0/3        unassigned      YES unset  up                    up 
+FastEthernet0/4        unassigned      YES unset  down                  down 
+FastEthernet0/5        unassigned      YES unset  down                  down 
+FastEthernet0/6        unassigned      YES unset  down                  down 
+FastEthernet0/7        unassigned      YES unset  down                  down 
+FastEthernet0/8        unassigned      YES unset  down                  down 
+FastEthernet0/9        unassigned      YES unset  down                  down 
+FastEthernet0/10       unassigned      YES unset  down                  down 
+FastEthernet0/11       unassigned      YES unset  down                  down 
+FastEthernet0/12       unassigned      YES unset  down                  down 
+FastEthernet0/13       unassigned      YES unset  down                  down 
+FastEthernet0/14       unassigned      YES unset  down                  down 
+FastEthernet0/15       unassigned      YES unset  down                  down 
+FastEthernet0/16       unassigned      YES unset  down                  down 
+FastEthernet0/17       unassigned      YES unset  down                  down 
+FastEthernet0/18       unassigned      YES unset  down                  down 
+FastEthernet0/19       unassigned      YES unset  down                  down 
+
+MLS2#how standby brief
+         ^
+% Invalid input detected at '^' marker.
+	
+MLS2#show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.100.5 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
+C       10.0.10.0/24 is directly connected, Vlan10
+O       10.0.12.0/30 [110/2] via 10.0.100.5, 01:47:52, GigabitEthernet0/1
+C       10.0.20.0/24 is directly connected, Vlan20
+O       10.0.30.0/24 [110/12] via 10.0.100.5, 01:47:52, GigabitEthernet0/1
+O       10.0.40.0/24 [110/12] via 10.0.100.5, 01:47:52, GigabitEthernet0/1
+O       10.0.100.0/30 [110/2] via 10.0.100.5, 01:47:52, GigabitEthernet0/1
+C       10.0.100.4/30 is directly connected, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.100.5, 01:38:33, GigabitEthernet0/1
+
+MLS2#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 22.22.22.22
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.10.0 0.0.0.255 area 0
+    10.0.20.0 0.0.0.255 area 0
+    10.0.30.0 0.0.0.255 area 0
+    10.0.40.0 0.0.0.255 area 0
+    10.0.100.0 0.0.0.3 area 0
+    10.0.100.4 0.0.0.3 area 0
+    10.0.12.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    FastEthernet0/3
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:17:42
+    2.2.2.2              110      00:08:50
+    11.11.11.11          110      00:17:45
+    22.22.22.22          110      00:17:42
+  Distance: (default is 110)
+MLS2#show standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   100   Active   local           10.0.10.2       10.0.10.1      
+Vl20        20   100 P Active   local           10.0.20.2       10.0.20.1   
+
+
+
+
+
+
+
+
+
+
+
+MLS1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+Port-channel1          unassigned      YES unset  up                    up 
+Port-channel2          unassigned      YES unset  up                    up 
+FastEthernet0/1        unassigned      YES unset  up                    up 
+FastEthernet0/2        unassigned      YES unset  up                    up 
+FastEthernet0/3        unassigned      YES unset  up                    up 
+FastEthernet0/4        unassigned      YES unset  down                  down 
+FastEthernet0/5        unassigned      YES unset  down                  down 
+FastEthernet0/6        unassigned      YES unset  down                  down 
+FastEthernet0/7        unassigned      YES unset  down                  down 
+FastEthernet0/8        unassigned      YES unset  down                  down 
+FastEthernet0/9        unassigned      YES unset  down                  down 
+FastEthernet0/10       unassigned      YES unset  down                  down 
+FastEthernet0/11       unassigned      YES unset  down                  down 
+FastEthernet0/12       unassigned      YES unset  down                  down 
+FastEthernet0/13       unassigned      YES unset  down                  down 
+FastEthernet0/14       unassigned      YES unset  down                  down 
+FastEthernet0/15       unassigned      YES unset  down                  down 
+FastEthernet0/16       unassigned      YES unset  down                  down 
+FastEthernet0/17       unassigned      YES unset  down                  down 
+FastEthernet0/18       unassigned      YES unset  down                  down 
+FastEthernet0/19       unassigned      YES unset  down                  down 
+
+MLS1#how standby brief
+         ^
+% Invalid input detected at '^' marker.
+	
+MLS1#show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.100.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 7 subnets, 2 masks
+C       10.0.10.0/24 is directly connected, Vlan10
+O       10.0.12.0/30 [110/2] via 10.0.100.1, 01:47:49, GigabitEthernet0/1
+C       10.0.20.0/24 is directly connected, Vlan20
+O       10.0.30.0/24 [110/12] via 10.0.100.1, 01:47:49, GigabitEthernet0/1
+O       10.0.40.0/24 [110/12] via 10.0.100.1, 01:47:49, GigabitEthernet0/1
+C       10.0.100.0/30 is directly connected, GigabitEthernet0/1
+O       10.0.100.4/30 [110/2] via 10.0.100.1, 01:47:39, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.100.1, 01:38:20, GigabitEthernet0/1
+
+MLS1#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 11.11.11.11
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.10.0 0.0.0.255 area 0
+    10.0.20.0 0.0.0.255 area 0
+    10.0.30.0 0.0.0.255 area 0
+    10.0.40.0 0.0.0.255 area 0
+    10.0.100.0 0.0.0.3 area 0
+    10.0.100.4 0.0.0.3 area 0
+    10.0.12.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    FastEthernet0/3
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:17:30
+    2.2.2.2              110      00:08:37
+    11.11.11.11          110      00:17:32
+    22.22.22.22          110      00:17:30
+  Distance: (default is 110)
+
+MLS1#
+MLS1#show standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   100 P Standby  10.0.10.3       local           10.0.10.1      
+Vl20        20   100   Standby  10.0.20.3       local           10.0.20.1    
+
+
+
+
+
+
+R1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.0.100.1      YES manual up                    up 
+GigabitEthernet0/1     10.0.100.5      YES manual up                    up 
+GigabitEthernet0/2     10.0.12.1       YES manual up                    up 
+Serial0/0/0            10.0.21.1       YES manual up                    up 
+Serial0/0/1            unassigned      YES unset  administratively down down 
+Loopback1              unassigned      YES unset  up                    up 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+11.11.11.11       1   FULL/BDR        00:00:33    10.0.100.2      GigabitEthernet0/0
+22.22.22.22       1   FULL/BDR        00:00:33    10.0.100.6      GigabitEthernet0/1
+2.2.2.2           0   FULL/  -        00:00:33    10.0.12.2       GigabitEthernet0/2
+R1#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.10.0 0.0.0.255 area 0
+    10.0.20.0 0.0.0.255 area 0
+    10.0.30.0 0.0.0.255 area 0
+    10.0.40.0 0.0.0.255 area 0
+    10.0.100.0 0.0.0.3 area 0
+    10.0.100.4 0.0.0.3 area 0
+    10.0.12.0 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:20:48
+    2.2.2.2              110      00:11:56
+    11.11.11.11          110      00:20:51
+    22.22.22.22          110      00:20:49
+  Distance: (default is 110)
+
+R1#how ip route
+       ^
+% Invalid input detected at '^' marker.
+	
+R1#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.12.2 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 12 subnets, 3 masks
+O       10.0.10.0/24 [110/11] via 10.0.100.2, 01:51:03, GigabitEthernet0/0
+                     [110/11] via 10.0.100.6, 01:51:03, GigabitEthernet0/1
+C       10.0.12.0/30 is directly connected, GigabitEthernet0/2
+L       10.0.12.1/32 is directly connected, GigabitEthernet0/2
+O       10.0.20.0/24 [110/11] via 10.0.100.2, 01:51:03, GigabitEthernet0/0
+                     [110/11] via 10.0.100.6, 01:51:03, GigabitEthernet0/1
+C       10.0.21.0/30 is directly connected, Serial0/0/0
+L       10.0.21.1/32 is directly connected, Serial0/0/0
+O       10.0.30.0/24 [110/11] via 10.0.12.2, 01:51:48, GigabitEthernet0/2
+O       10.0.40.0/24 [110/11] via 10.0.12.2, 01:51:48, GigabitEthernet0/2
+C       10.0.100.0/30 is directly connected, GigabitEthernet0/0
+L       10.0.100.1/32 is directly connected, GigabitEthernet0/0
+C       10.0.100.4/30 is directly connected, GigabitEthernet0/1
+L       10.0.100.5/32 is directly connected, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.12.2, 01:41:44, GigabitEthernet0/2
+
+
+R1#show ipv6 interface brief
+GigabitEthernet0/0         [up/up]
+    unassigned
+GigabitEthernet0/1         [up/up]
+    unassigned
+GigabitEthernet0/2         [up/up]
+    FE80::2E0:B0FF:FEC7:1903
+    2001:DB8:12::1
+Serial0/0/0                [up/up]
+    FE80::2E0:B0FF:FEC7:1901
+    2001:DB8:21::1
+Serial0/0/1                [administratively down/down]
+    unassigned
+Loopback1                  [up/up]
+    FE80::202:4AFF:FE5E:EE2B
+    2001:DB8:1::1
+Vlan1                      [administratively down/down]
+    unassigned
+R1#show ipv6 route
+IPv6 Routing Table - 9 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+C   2001:DB8:1::/64 [0/0]
+     via Loopback1, directly connected
+L   2001:DB8:1::1/128 [0/0]
+     via Loopback1, receive
+C   2001:DB8:12::/64 [0/0]
+     via GigabitEthernet0/2, directly connected
+L   2001:DB8:12::1/128 [0/0]
+     via GigabitEthernet0/2, receive
+C   2001:DB8:21::/64 [0/0]
+     via Serial0/0/0, directly connected
+L   2001:DB8:21::1/128 [0/0]
+     via Serial0/0/0, receive
+S   2001:DB8:30::/64 [1/0]
+     via FE80::240:BFF:FE0B:401, GigabitEthernet0/2
+
+R1#show running-config
+Building configuration...
+
+Current configuration : 1711 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524K6H4-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Loopback1
+ no ip address
+ ipv6 address 2001:DB8:1::1/64
+!
+interface GigabitEthernet0/0
+ ip address 10.0.100.1 255.255.255.252
+ ip ospf priority 100
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 10.0.100.5 255.255.255.252
+ ip ospf priority 100
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ ip address 10.0.12.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:12::1/64
+!
+interface Serial0/0/0
+ ip address 10.0.21.1 255.255.255.252
+ ipv6 address 2001:DB8:21::1/64
+ clock rate 2000000
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ auto-cost reference-bandwidth 1000
+ network 10.0.10.0 0.0.0.255 area 0
+ network 10.0.20.0 0.0.0.255 area 0
+ network 10.0.30.0 0.0.0.255 area 0
+ network 10.0.40.0 0.0.0.255 area 0
+ network 10.0.100.0 0.0.0.3 area 0
+ network 10.0.100.4 0.0.0.3 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+ipv6 route 2001:DB8:30::/64 GigabitEthernet0/2 FE80::240:BFF:FE0B:401
+ipv6 route 2001:DB8:40::/64 GigabitEthernet0/2 FE80::240:BFF:FE0B:401
+ipv6 route 2001:DB8:30::/64 2001:DB8:21::2 120
+ipv6 route 2001:DB8:40::/64 2001:DB8:21::2 120
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+R2#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.0.12.2       YES manual up                    up 
+GigabitEthernet0/1     unassigned      YES unset  up                    up 
+GigabitEthernet0/1.30  10.0.30.1       YES manual up                    up 
+GigabitEthernet0/1.40  10.0.40.1       YES manual up                    up 
+GigabitEthernet0/1.999 unassigned      YES unset  up                    up 
+GigabitEthernet0/2     203.0.113.1     YES manual up                    up 
+Serial0/0/0            10.0.21.2       YES manual up                    up 
+Serial0/0/1            unassigned      YES unset  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down 
+Vlan30                 unassigned      YES unset  up                    down 
+Vlan40                 unassigned      YES unset  up                    down
+R2#show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           0   FULL/  -        00:00:37    10.0.12.1       GigabitEthernet0/0
+R2#show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 2.2.2.2
+  It is an autonomous system boundary router
+  Redistributing External Routes from,
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.10.0 0.0.0.255 area 0
+    10.0.20.0 0.0.0.255 area 0
+    10.0.30.0 0.0.0.255 area 0
+    10.0.40.0 0.0.0.255 area 0
+    10.0.100.0 0.0.0.3 area 0
+    10.0.100.4 0.0.0.3 area 0
+    10.0.12.0 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:21:53
+    2.2.2.2              110      00:13:00
+    11.11.11.11          110      00:21:56
+
+R2#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 203.0.113.2 to network 0.0.0.0
+
+     8.0.0.0/32 is subnetted, 1 subnets
+S       8.8.8.8/32 [1/0] via 203.0.113.2
+     10.0.0.0/8 is variably subnetted, 12 subnets, 3 masks
+O       10.0.10.0/24 [110/12] via 10.0.12.1, 01:52:08, GigabitEthernet0/0
+C       10.0.12.0/30 is directly connected, GigabitEthernet0/0
+L       10.0.12.2/32 is directly connected, GigabitEthernet0/0
+O       10.0.20.0/24 [110/12] via 10.0.12.1, 01:52:08, GigabitEthernet0/0
+C       10.0.21.0/30 is directly connected, Serial0/0/0
+L       10.0.21.2/32 is directly connected, Serial0/0/0
+C       10.0.30.0/24 is directly connected, GigabitEthernet0/1.30
+L       10.0.30.1/32 is directly connected, GigabitEthernet0/1.30
+C       10.0.40.0/24 is directly connected, GigabitEthernet0/1.40
+L       10.0.40.1/32 is directly connected, GigabitEthernet0/1.40
+O       10.0.100.0/30 [110/2] via 10.0.12.1, 01:52:08, GigabitEthernet0/0
+O       10.0.100.4/30 [110/2] via 10.0.12.1, 01:51:58, GigabitEthernet0/0
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/2
+L       203.0.113.1/32 is directly connected, GigabitEthernet0/2
+S*   0.0.0.0/0 [1/0] via 203.0.113.2
+
+
+
+    FE80::240:BFF:FE0B:402
+    2001:DB8:40:0:240:BFF:FE0B:402
+GigabitEthernet0/1.999     [up/up]
+    unassigned
+GigabitEthernet0/2         [up/up]
+    unassigned
+Serial0/0/0                [up/up]
+    FE80::240:BFF:FE0B:401
+    2001:DB8:21::2
+Serial0/0/1                [administratively down/down]
+    unassigned
+Vlan1                      [administratively down/down]
+    unassigned
+Vlan30                     [up/down]
+    unassigned
+Vlan40                     [up/down]
+    unassigned
+R2#show ipv6 route
+IPv6 Routing Table - 10 entries
+Codes: C - Connected, L - Local, S - Static, R - RIP, B - BGP
+       U - Per-user Static route, M - MIPv6
+       I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea, IS - ISIS summary
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF intra, OI - OSPF inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       D - EIGRP, EX - EIGRP external
+S   ::/0 [1/0]
+     via 2001:DB8:12::1
+C   2001:DB8:12::/64 [0/0]
+     via GigabitEthernet0/0, directly connected
+L   2001:DB8:12::2/128 [0/0]
+     via GigabitEthernet0/0, receive
+C   2001:DB8:21::/64 [0/0]
+     via Serial0/0/0, directly connected
+L   2001:DB8:21::2/128 [0/0]
+     via Serial0/0/0, receive
+C   2001:DB8:30::/64 [0/0]
+     via GigabitEthernet0/1.30, directly connected
+L   2001:DB8:30::1/128 [0/0]
+     via GigabitEthernet0/1.30, receive
+
+R2#show running-config
+Building configuration...
+
+Current configuration : 2230 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R2
+!
+!
+!
+!
+ip dhcp excluded-address 10.0.30.1 10.0.30.10
+ip dhcp excluded-address 10.0.40.1 10.0.40.10
+!
+ip dhcp pool POOL1
+ network 10.0.30.0 255.255.255.0
+ default-router 10.0.30.1
+ip dhcp pool POOL2
+ network 10.0.40.0 255.255.255.0
+ default-router 10.0.40.1
+!
+!
+!
+no ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524E7T2-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.0.12.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:12::2/64
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.30
+ encapsulation dot1Q 30
+ ip address 10.0.30.1 255.255.255.0
+ ipv6 address 2001:DB8:30::1/64
+!
+interface GigabitEthernet0/1.40
+ encapsulation dot1Q 40
+ ip address 10.0.40.1 255.255.255.0
+ ipv6 address 2001:DB8:40::/64 eui-64
+!
+interface GigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ no ip address
+!
+interface GigabitEthernet0/2
+ ip address 203.0.113.1 255.255.255.252
+ duplex auto
+ speed auto
+ no cdp enable
+!
+interface Serial0/0/0
+ ip address 10.0.21.2 255.255.255.252
+ ipv6 address 2001:DB8:21::2/64
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan30
+ mac-address 00d0.5843.4e01
+ no ip address
+!
+interface Vlan40
+ mac-address 00d0.5843.4e02
+ no ip address
+!
+router ospf 1
+ router-id 2.2.2.2
+ log-adjacency-changes
+ auto-cost reference-bandwidth 1000
+ network 10.0.10.0 0.0.0.255 area 0
+ network 10.0.20.0 0.0.0.255 area 0
+ network 10.0.30.0 0.0.0.255 area 0
+ network 10.0.40.0 0.0.0.255 area 0
+ network 10.0.100.0 0.0.0.3 area 0
+ network 10.0.100.4 0.0.0.3 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ default-information originate
+!
+ip classless
+ip route 8.8.8.8 255.255.255.255 203.0.113.2 
+ip route 0.0.0.0 0.0.0.0 203.0.113.2 
+!
+ip flow-export version 9
+!
+ipv6 route ::/0 2001:DB8:12::1
+ipv6 route ::/0 2001:DB8:21::1 120
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+

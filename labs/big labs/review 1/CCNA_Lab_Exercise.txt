@@ -1,0 +1,242 @@
+======================================================================
+CCNA LAB: NETWORK ACCESS, IP CONNECTIVITY, LAYER 2 SECURITY
+Platform: Cisco Packet Tracer            Total: 100 points
+======================================================================
+
+
+1. DEVICES
+----------------------------------------------------------------------
+R1, R2          2911 with HWIC-2T (power off before installing)
+ISP             2911
+MLS1, MLS2      3560-24PS
+SW1, SW2, SW3   2960-24TT
+PC1 to PC7      PC (PC7 stays unconnected until the failure test)
+
+
+2. CABLING
+----------------------------------------------------------------------
+FROM               TO                 CABLE         PURPOSE
+MLS1 Fa0/23-24     MLS2 Fa0/23-24     Crossover     Po1
+MLS1 Fa0/1-2       SW1  Fa0/1-2       Crossover     Po2
+MLS2 Fa0/1-2       SW2  Fa0/1-2       Crossover     Po3
+MLS1 Fa0/3         SW2  Fa0/3         Crossover     Trunk
+MLS2 Fa0/3         SW1  Fa0/3         Crossover     Trunk
+MLS1 G0/1          R1   G0/0          Straight      Routed
+MLS2 G0/1          R1   G0/1          Straight      Routed
+R1   G0/2          R2   G0/0          Crossover     Primary WAN
+R1   S0/0/0 (DCE)  R2   S0/0/0        Serial DCE    Backup WAN
+R2   G0/1          SW3  G0/1          Straight      ROAS trunk
+R2   G0/2          ISP  G0/0          Crossover     Internet
+
+PC     PORT          VLAN   IPV4 ADDRESS      DEFAULT GATEWAY
+PC1    SW1 Fa0/10    10     10.0.10.11/24     10.0.10.1
+PC2    SW1 Fa0/20    20     10.0.20.12/24     10.0.20.1
+PC3    SW2 Fa0/10    10     10.0.10.13/24     10.0.10.1
+PC4    SW2 Fa0/20    20     10.0.20.14/24     10.0.20.1
+PC5    SW3 Fa0/1     30     DHCP              DHCP
+PC6    SW3 Fa0/2     40     DHCP              DHCP
+PC7    None          -      -                 -
+
+
+3. IPV4 ADDRESSING
+----------------------------------------------------------------------
+VLAN 10       10.0.10.0/24      HSRP virtual .1   MLS1 .2   MLS2 .3
+VLAN 20       10.0.20.0/24      HSRP virtual .1   MLS1 .2   MLS2 .3
+VLAN 30       10.0.30.0/24      R2 .1
+VLAN 40       10.0.40.0/24      R2 .1
+R1-MLS1       10.0.100.0/30     R1 .1     MLS1 .2
+R1-MLS2       10.0.100.4/30     R1 .5     MLS2 .6
+Primary WAN   10.0.12.0/30      R1 .1     R2 .2
+Backup WAN    10.0.21.0/30      R1 .1     R2 .2
+R2-ISP        203.0.113.0/30    ISP .1    R2 .2
+
+ISP router (ungraded):
+  - Loopback0: 8.8.8.8/32
+  - Static route to 10.0.0.0/8 via 203.0.113.2
+
+
+4. TASKS
+----------------------------------------------------------------------
+
+A. INTERFACES (3 points)
+[ ] 1. Set the SW1-PC1 link to 100 Mbps full duplex on BOTH ends.
+[ ] 2. Add descriptions to all switch-to-switch and router links.
+
+B. VLANS AND TRUNKS (10 points)
+[ ] 1. Create VLANs 10 SALES, 20 IT and 999 NATIVE on MLS1, MLS2,
+       SW1 and SW2.
+[ ] 2. Create VLANs 30 HR, 40 GUEST and 999 NATIVE on SW3.
+[ ] 3. On all trunks: native VLAN 999, DTP disabled, and only the
+       VLANs needed at that site plus 999.
+
+C. ETHERCHANNEL (10 points)
+[ ] 1. Po1 uses LACP, with both sides initiating.
+[ ] 2. Po2 uses PAgP, with only MLS1 initiating.
+[ ] 3. Po3 is static.
+[ ] 4. MLS1 and MLS2 load-balance on source and destination IP.
+
+D. STP (13 points)
+[ ] 1. Run Rapid PVST+ on all switches.
+[ ] 2. MLS1 is primary root for VLANs 10 and 999, and secondary
+       for VLAN 20.
+[ ] 3. MLS2 is primary root for VLAN 20, and secondary for
+       VLANs 10 and 999.
+[ ] 4. On SW1, set the VLAN 20 cost of Fa0/3 to 5.
+[ ] 5. Enable PortFast and BPDU Guard on all PC ports.
+[ ] 6. Enable Root Guard on Fa0/3 of MLS1 and MLS2.
+[ ] 7. Enable Loop Guard on Fa0/3 of SW1 and SW2.
+
+E. CDP AND LLDP (4 points)
+[ ] 1. Disable CDP only on R2's ISP-facing interface.
+[ ] 2. Enable LLDP on MLS1, MLS2, SW1 and SW2.
+
+F. INTER-VLAN ROUTING (9 points)
+[ ] 1. Use SVIs on MLS1 and MLS2, and routed ports toward R1.
+[ ] 2. Use ROAS on R2 for VLANs 30 and 40, with native VLAN 999.
+
+G. HSRP VERSION 2 (8 points)
+[ ] 1. Use group 10 for VLAN 10 and group 20 for VLAN 20.
+[ ] 2. MLS1 is Active for VLAN 10 and MLS2 is Active for VLAN 20,
+       both with priority 110.
+[ ] 3. Each must take its role back after recovering.
+
+H. OSPF PROCESS 1, AREA 0 (13 points)
+[ ] 1. Router IDs: R1 1.1.1.1, R2 2.2.2.2, MLS1 11.11.11.11,
+       MLS2 22.22.22.22.
+[ ] 2. Advertise all internal networks EXCEPT the backup WAN.
+       Do not advertise the ISP link.
+[ ] 3. Make all user-facing interfaces passive.
+[ ] 4. R1 is DR on both MLS links.
+[ ] 5. The primary WAN is point-to-point.
+[ ] 6. Set the reference bandwidth to 1000 on all four devices.
+[ ] 7. R2 has a static default route to the ISP and advertises it.
+
+I. IPV4 FLOATING STATIC ROUTES (7 points)
+[ ] 1. Use the backup WAN ONLY if the primary WAN fails.
+[ ] 2. After a failure, PC1 must still reach PC5 and 8.8.8.8.
+       MLS1 and MLS2 must still have a default route.
+
+J. IPV6 (9 points)
+       R1 Loopback1    2001:db8:1::1/64
+       Primary WAN     2001:db8:12::/64
+                       R1 ::1 and fe80::1,  R2 ::2 and fe80::2
+       Backup WAN      2001:db8:21::/64     R1 ::1,  R2 ::2
+       R2 VLAN 30      2001:db8:30::1/64
+       R2 VLAN 40      2001:db8:40::/64 using EUI-64
+[ ] 1. Configure all the addresses above.
+[ ] 2. PC5 and PC6 use SLAAC.
+[ ] 3. R1 reaches VLANs 30 and 40 through R2's LINK-LOCAL address.
+[ ] 4. R2 has an IPv6 default route to R1.
+[ ] 5. Add floating backups for all these routes over the serial link.
+
+K. SECURITY ON SW3 (14 points)
+[ ] 1. DHCP server on R2: one pool each for VLANs 30 and 40,
+       excluding .1 to .10.
+[ ] 2. Port security (5 points)
+       Fa0/1: 1 sticky MAC address, violation shutdown.
+       Fa0/2: 2 MAC addresses, violation restrict.
+[ ] 3. DHCP snooping (5 points)
+       VLANs 30 and 40, correct trusted port, limit of 10 packets
+       per second on PC ports. PCs must still get addresses.
+[ ] 4. Dynamic ARP Inspection (4 points)
+       VLANs 30 and 40, correct trusted port.
+       PC5 must still reach its gateway.
+
+
+5. OUTPUTS TO SEND
+----------------------------------------------------------------------
+Keep the device name and prompt visible in every output.
+
+PART 1: TASKS A TO E
+  MLS1, MLS2, SW1, SW2:
+    show vlan brief
+    show interfaces trunk
+    show etherchannel summary
+    show spanning-tree
+    show lldp neighbors
+    show running-config
+  SW3:
+    show vlan brief
+    show interfaces trunk
+    show spanning-tree
+    show running-config
+  MLS1, MLS2:
+    show etherchannel load-balance
+  SW1:
+    show interfaces status
+  R2:
+    show cdp interface
+
+PART 2: TASKS F TO J
+  MLS1, MLS2:
+    show ip interface brief
+    show standby brief
+    show ip route
+    show ip protocols
+  R1, R2:
+    show ip interface brief
+    show ip ospf neighbor
+    show ip protocols
+    show ip route
+    show ipv6 interface brief
+    show ipv6 route
+    show running-config
+  PC1:
+    ping PC2, PC5 and 8.8.8.8
+  PC5:
+    ping 2001:db8:1::1
+
+PART 3: TASK K
+  SW3:
+    show port-security
+    show port-security interface fa0/1
+    show port-security interface fa0/2
+    show ip dhcp snooping
+    show ip dhcp snooping binding
+    show ip arp inspection
+    show running-config
+  R2:
+    show ip dhcp binding
+  PC5:
+    ping 10.0.30.1
+
+PART 4: FAILURE TESTS (save all configurations first)
+  Test 1: Primary WAN failure
+    1. Shut down R1 G0/2.
+    2. R1:   show ip route
+             show ipv6 route
+    3. MLS1: show ip route
+    4. PC1:  ping PC5 and 8.8.8.8
+    5. Restore the link.
+  Test 2: Port security violation
+    1. Replace PC5 with PC7 on SW3 Fa0/1 and request an address.
+    2. SW3:  show port-security interface fa0/1
+    3. Reconnect PC5 and recover the port.
+
+
+6. RULES
+----------------------------------------------------------------------
+- Work without notes. If you look something up, say which command.
+- Points come from working results, not just from typed commands.
+- Three requirements hide a trap.
+- Each hint costs 2 points.
+- If Packet Tracer rejects a command, record the error message.
+  You do not lose points for a missing feature.
+- Tick off every numbered requirement before you send a part.
+
+
+7. SCORE SHEET
+----------------------------------------------------------------------
+A. Interfaces                       ____ / 3
+B. VLANs and trunks                 ____ / 10
+C. EtherChannel                     ____ / 10
+D. STP                              ____ / 13
+E. CDP and LLDP                     ____ / 4
+F. Inter-VLAN routing               ____ / 9
+G. HSRP                             ____ / 8
+H. OSPF                             ____ / 13
+I. IPv4 floating static routes      ____ / 7
+J. IPv6                             ____ / 9
+K. Security                         ____ / 14
+                                    ----------
+TOTAL                               ____ / 100
